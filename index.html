@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Yashu ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+
+/* ===== RESET ===== */
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+height:100vh;
+overflow:hidden;
+font-family:'Playfair Display',serif;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(-45deg,#ff9a9e,#fad0c4,#ff758c,#ff4d6d);
+background-size:400% 400%;
+animation:gradientMove 15s ease infinite;
+color:#fff8f8;
+}
+
+/* ===== ANIMATED BACKGROUND ===== */
+@keyframes gradientMove{
+0%{background-position:0% 50%}
+50%{background-position:100% 50%}
+100%{background-position:0% 50%}
+}
+
+/* ===== CARD ===== */
+.card{
+position:relative;
+width:90%;
+max-width:750px;
+background:rgba(255,255,255,0.18);
+backdrop-filter:blur(25px);
+padding:60px;
+border-radius:30px;
+box-shadow:0 30px 70px rgba(0,0,0,0.5);
+text-align:center;
+animation:fadeIn 1.5s ease;
+z-index:10;
+}
+
+@keyframes fadeIn{
+from{opacity:0;transform:translateY(40px)}
+to{opacity:1;transform:translateY(0)}
+}
+
+/* ===== TEXT ===== */
+h1{
+font-family:'Great Vibes',cursive;
+font-size:3.5rem;
+margin-bottom:20px;
+color:#ffffff;
+text-shadow:0 0 15px rgba(255,255,255,0.7);
+}
+
+p{
+font-size:1.2rem;
+line-height:1.9;
+margin-bottom:25px;
+color:#fffdfd;
+}
+
+/* ===== BUTTONS ===== */
+button{
+padding:12px 30px;
+border:none;
+border-radius:40px;
+font-size:16px;
+cursor:pointer;
+margin:10px;
+transition:.3s;
+}
+
+.primary{
+background:#00e676;
+color:black;
+box-shadow:0 0 20px #00e676;
+}
+
+.primary:hover{
+transform:scale(1.1);
+}
+
+.secondary{
+background:#1c1c1c;
+color:white;
+position:absolute;
+}
+
+/* ===== ROSE RAIN ===== */
+.rose{
+position:fixed;
+top:-30px;
+font-size:24px;
+animation:fall 6s linear forwards;
+pointer-events:none;
+}
+
+@keyframes fall{
+0%{transform:translateY(0);opacity:1}
+100%{transform:translateY(110vh);opacity:0}
+}
+
+/* ===== FLOATING HEART ===== */
+.heart{
+position:fixed;
+font-size:18px;
+animation:floatUp 7s linear forwards;
+pointer-events:none;
+}
+
+@keyframes floatUp{
+0%{transform:translateY(100vh);opacity:1}
+100%{transform:translateY(-10vh);opacity:0}
+}
+
+.hidden{
+display:none;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="card" id="intro">
+
+<h1>Yashu ❤️</h1>
+
+<p id="typeText"></p>
+
+<button class="primary" onclick="showProposal()">Continue</button>
+
+</div>
+
+<div class="card hidden" id="proposal">
+
+<h1>Will You Be My Valentine?</h1>
+
+<p>
+Yashu, tum sach mein meri life ka sabse beautiful part ho. 
+Tumhari awesome looks sirf outer beauty nahi, tumhari smile, tumhari eyes, 
+aur tumhara cute wala gussa sab kuch itna special bana deta hai. 
+Jab tum thoda sa naraz hoti ho na, tab bhi tum utni hi pyari lagti ho. 
+Tumhari baatein, tumhari hasi, aur tumhara simple sa care karna meri duniya ko better bana deta hai. 
+Main genuinely lucky feel karta hoon ki tum meri life mein ho. 
+Valentine’s sirf ek din hai, par mere liye har din better hota hai because of you. 💖🌹
+</p>
+
+<button class="primary" onclick="finalYes()">YES 💖</button>
+<button class="secondary" id="noBtn">NO 😭</button>
+
+</div>
+
+<script>
+
+/* ===== TYPEWRITER ===== */
+let message="From the moment you came into my life, everything started feeling softer, calmer, and brighter, Yashu.";
+let index=0;
+
+function typeEffect(){
+if(index<message.length){
+document.getElementById("typeText").innerHTML+=message.charAt(index);
+index++;
+setTimeout(typeEffect,40);
+}
+}
+typeEffect();
+
+/* ===== SHOW PROPOSAL ===== */
+function showProposal(){
+document.getElementById("intro").classList.add("hidden");
+document.getElementById("proposal").classList.remove("hidden");
+}
+
+/* ===== NO BUTTON MOVE ===== */
+let noBtn=document.getElementById("noBtn");
+let moveCount=0;
+
+noBtn.addEventListener("mouseover",()=>{
+if(moveCount<4){
+noBtn.style.left=Math.random()*(window.innerWidth-120)+"px";
+noBtn.style.top=Math.random()*(window.innerHeight-60)+"px";
+moveCount++;
+}
+});
+
+/* ===== FINAL YES ===== */
+function finalYes(){
+
+document.getElementById("proposal").innerHTML=`
+<h1>You Just Made Me The Happiest ❤️</h1>
+<p>
+Yashu, thank you for being you.  
+Thank you for your smile,  
+your cute wala gussa,  
+and every little moment you share with me.  
+I promise to keep choosing you. 💕
+</p>
+`;
+
+/* FULL WIDTH ROSE RAIN */
+for(let i=0;i<200;i++){
+let rose=document.createElement("div");
+rose.innerHTML="🌹";
+rose.classList.add("rose");
+rose.style.left=Math.random()*window.innerWidth+"px";
+rose.style.animationDelay=(Math.random()*3)+"s";
+document.body.appendChild(rose);
+setTimeout(()=>rose.remove(),7000);
+}
+
+}
+
+/* FLOATING HEART LOOP */
+setInterval(()=>{
+let heart=document.createElement("div");
+heart.innerHTML="💗";
+heart.classList.add("heart");
+heart.style.left=Math.random()*window.innerWidth+"px";
+document.body.appendChild(heart);
+setTimeout(()=>heart.remove(),7000);
+},800);
+
+</script>
+
+</body>
+</html>
+
+
+
